@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pranay Paul Yatelli — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent1: #7c6aff;
+    --accent2: #ff6b9d;
+    --accent3: #00e5c3;
+    --accent4: #ffd166;
+    --accent5: #ff8c42;
+    --text: #f0eeff;
+    --muted: #7a7a9a;
+    --light: #c8c3ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(10,10,15,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    background: linear-gradient(90deg, var(--accent1), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative; text-align: center;
+    overflow: hidden;
+  }
+  .hero-orbs {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); opacity: 0.18; animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: var(--accent1); top: -100px; left: -150px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -80px; right: -100px; animation-delay: 3s; }
+  .orb3 { width: 300px; height: 300px; background: var(--accent3); top: 40%; left: 55%; animation-delay: 5s; }
+  .orb4 { width: 250px; height: 250px; background: var(--accent4); top: 20%; right: 20%; animation-delay: 2s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(124,106,255,0.15); border: 1px solid rgba(124,106,255,0.3);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--light); margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.04em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name .line1 { display: block; color: var(--text); }
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(100deg, var(--accent1) 0%, var(--accent2) 40%, var(--accent3) 80%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-title {
+    margin-top: 1.2rem;
+    font-size: 1.05rem; color: var(--muted); font-weight: 400;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-title span { color: var(--light); }
+
+  .hero-statement {
+    max-width: 620px; margin: 1.8rem auto 0;
+    font-size: 1rem; color: var(--muted); font-style: italic;
+    line-height: 1.8; animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .btn-primary {
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(124,106,255,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,106,255,0.5); }
+  .btn-secondary {
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    border: 1px solid var(--border); color: var(--light);
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+    background: rgba(255,255,255,0.03);
+  }
+  .btn-secondary:hover { border-color: var(--accent1); background: rgba(124,106,255,0.07); }
+
+  .hero-meta {
+    display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 0.45rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .meta-icon { font-size: 1rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPERS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.8rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 1px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent3));
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 3rem;
+  }
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1rem; }
+  .about-text p strong { color: var(--light); }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent1); transform: translateY(-3px); }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem;
+    font-weight: 800; letter-spacing: -0.04em;
+    background: linear-gradient(135deg, var(--accent1), var(--accent3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .edu-card:hover { transform: translateY(-4px); border-color: var(--accent1); }
+  .edu-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .edu-card.ms::before { background: linear-gradient(90deg, var(--accent1), var(--accent3)); }
+  .edu-card.btech::before { background: linear-gradient(90deg, var(--accent2), var(--accent4)); }
+  .edu-degree {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .edu-school { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.8rem; }
+  .edu-gpa {
+    display: inline-block; padding: 0.25rem 0.8rem;
+    border-radius: 100px; font-size: 0.78rem; font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .edu-card.ms .edu-gpa { background: rgba(124,106,255,0.15); color: var(--light); }
+  .edu-card.btech .edu-gpa { background: rgba(255,107,157,0.15); color: #ffb3cf; }
+  .edu-meta { font-size: 0.8rem; color: var(--muted); }
+  .edu-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1.8rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--accent1), var(--accent3), var(--accent2));
+    border-radius: 2px;
+  }
+  .exp-item {
+    display: flex; gap: 2rem; margin-bottom: 2.5rem;
+    padding-left: 0.5rem; position: relative;
+  }
+  .exp-dot {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; z-index: 1; margin-top: 0.2rem;
+    border: 2px solid var(--bg);
+  }
+  .exp-dot.d1 { background: var(--accent1); color: #fff; }
+  .exp-dot.d2 { background: var(--accent3); color: #000; }
+  .exp-dot.d3 { background: var(--accent2); color: #fff; }
+  .exp-content {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.6rem; flex: 1;
+    transition: border-color 0.2s;
+  }
+  .exp-content:hover { border-color: var(--accent1); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .exp-role { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .exp-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    background: rgba(124,106,255,0.1); border: 1px solid rgba(124,106,255,0.2);
+    padding: 0.2rem 0.6rem; border-radius: 6px; color: var(--light);
+    white-space: nowrap;
+  }
+  .exp-company { color: var(--accent3); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.8rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    color: var(--muted); font-size: 0.88rem; padding: 0.25rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--accent1); font-size: 0.7rem; top: 0.35rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .skill-category {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-category:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .skill-cat-header {
+    display: flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .skill-cat-icon { font-size: 1.3rem; }
+  .skill-cat-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    padding: 0.22rem 0.65rem; border-radius: 6px;
+    font-size: 0.74rem; font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; border: 1px solid;
+  }
+  .tag-purple { background: rgba(124,106,255,0.12); border-color: rgba(124,106,255,0.25); color: var(--light); }
+  .tag-pink   { background: rgba(255,107,157,0.12); border-color: rgba(255,107,157,0.25); color: #ffb3cf; }
+  .tag-teal   { background: rgba(0,229,195,0.10);  border-color: rgba(0,229,195,0.22);  color: #7ffff0; }
+  .tag-yellow { background: rgba(255,209,102,0.12); border-color: rgba(255,209,102,0.25); color: #ffe599; }
+  .tag-orange { background: rgba(255,140,66,0.12);  border-color: rgba(255,140,66,0.25);  color: #ffbf99; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--surface); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .project-card:hover { transform: translateY(-5px); border-color: var(--accent1); }
+  .project-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 60px;
+    background: linear-gradient(to top, rgba(22,22,31,0.9), transparent);
+    pointer-events: none;
+  }
+  .project-num {
+    font-family: 'Syne', sans-serif; font-size: 3rem;
+    font-weight: 800; opacity: 0.06; position: absolute;
+    top: 0.5rem; right: 1rem; line-height: 1;
+  }
+  .project-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-size: 1rem;
+    font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .project-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.6; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tech-pill {
+    padding: 0.18rem 0.55rem; border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── CERTIFICATIONS + PUBLICATIONS ── */
+  #research { background: var(--bg); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.2rem 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: var(--accent4); }
+  .cert-icon { font-size: 1.5rem; }
+  .cert-name { font-size: 0.9rem; font-weight: 600; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+  .pub-card {
+    background: linear-gradient(135deg, rgba(124,106,255,0.08), rgba(0,229,195,0.05));
+    border: 1px solid rgba(124,106,255,0.2);
+    border-radius: 20px; padding: 2rem;
+    height: fit-content;
+  }
+  .pub-tag {
+    display: inline-block; padding: 0.2rem 0.7rem;
+    background: rgba(124,106,255,0.15); border: 1px solid rgba(124,106,255,0.3);
+    border-radius: 100px; font-size: 0.72rem; color: var(--light);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .pub-title {
+    font-family: 'Syne', sans-serif; font-size: 1rem;
+    font-weight: 700; line-height: 1.5; margin-bottom: 0.8rem;
+  }
+  .pub-meta { font-size: 0.8rem; color: var(--muted); }
+  .pub-highlight {
+    display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem;
+  }
+  .pub-hl {
+    padding: 0.2rem 0.65rem; border-radius: 6px;
+    font-size: 0.75rem; font-weight: 500;
+    background: rgba(0,229,195,0.1); border: 1px solid rgba(0,229,195,0.2);
+    color: #7ffff0;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+  .contact-card {
+    background: linear-gradient(135deg, rgba(124,106,255,0.08), rgba(255,107,157,0.06));
+    border: 1px solid rgba(124,106,255,0.2);
+    border-radius: 28px; padding: 4rem 2rem; max-width: 700px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ''; position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(124,106,255,0.04) 60deg, transparent 120deg);
+    animation: spin 20s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .contact-title {
+    font-family: 'Syne', sans-serif; font-size: 2rem;
+    font-weight: 800; margin-bottom: 0.5rem;
+  }
+  .contact-sub { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem; border-radius: 100px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); text-decoration: none; font-size: 0.88rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .open-to {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,229,195,0.1); border: 1px solid rgba(0,229,195,0.25);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.78rem; color: var(--accent3); margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg); text-align: center;
+    padding: 2rem; color: var(--muted); font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent1); border-radius: 100px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .edu-grid, .research-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">PPY</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+  </div>
+  <div class="hero-badge"><span class="badge-dot"></span> Open to OPT / CPT Opportunities</div>
+  <h1 class="hero-name">
+    <span class="line1">Pranay Paul</span>
+    <span class="line2">Yatelli</span>
+  </h1>
+  <p class="hero-title">
+    <span>MS Computer Science @ UNCC</span> &nbsp;·&nbsp; Data Science &amp; Full Stack Engineer
+  </p>
+  <p class="hero-statement">"Bridging production-grade engineering with data intelligence — from cross-border banking systems to ML-powered anomaly detection."</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Get In Touch</a>
+    <a href="#projects" class="btn-secondary">View Projects</a>
+  </div>
+  <div class="hero-meta">
+    <span class="meta-item"><span class="meta-icon">📍</span> Charlotte, NC</span>
+    <span class="meta-item"><span class="meta-icon">🎓</span> GPA 4.0 / 4.0</span>
+    <span class="meta-item"><span class="meta-icon">💼</span> 3+ Years @ DBS Bank</span>
+    <span class="meta-item"><span class="meta-icon">🌍</span> F-1 Student Visa</span>
+    <span class="meta-item"><span class="meta-icon">📄</span> Published Researcher</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-title">A builder. A <em>researcher</em>. A first-gen.</div>
+        <p>I'm a <strong>first-generation international graduate student</strong> from Hyderabad, India, currently pursuing an MS in Computer Science (Data Science) at UNC Charlotte with a perfect 4.0 GPA.</p>
+        <p>With <strong>3+ years of production experience</strong> at DBS Bank's technology subsidiary, I've architected microservices for cross-border remittance systems serving 10,000+ users, built Salesforce enterprise platforms, and led CI/CD automation pipelines — all while maintaining zero-downtime standards.</p>
+        <p>I am passionate about applying technology to <strong>financial inclusion, accessibility, and data intelligence</strong> — and I carry that same precision into every project I pursue.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">4.0</div>
+          <div class="stat-label">MS GPA at UNCC</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Industry Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Users Served at DBS Bank</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Peer-Reviewed Publication</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Education</div>
+    <div class="section-title">Academic <em>Foundation</em></div>
+    <div class="edu-grid">
+      <div class="edu-card ms">
+        <div class="edu-badge">🎓</div>
+        <div class="edu-degree">Master of Science — Computer Science</div>
+        <div class="edu-school">Data Science Concentration &nbsp;·&nbsp; University of North Carolina at Charlotte</div>
+        <span class="edu-gpa">GPA: 4.0 / 4.0</span>
+        <div class="edu-meta">📍 Charlotte, NC &nbsp;·&nbsp; Aug 2024 – Expected Dec 2026</div>
+      </div>
+      <div class="edu-card btech">
+        <div class="edu-badge">🏛️</div>
+        <div class="edu-degree">Bachelor of Technology — Computer Science</div>
+        <div class="edu-school">Malla Reddy Engineering College, Hyderabad, India</div>
+        <span class="edu-gpa">GPA: 8.44 / 10</span>
+        <div class="edu-meta">📍 Hyderabad, India &nbsp;·&nbsp; Jun 2018 – May 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Work Experience</div>
+    <div class="section-title">Where I've <em>Shipped</em></div>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot d1">1</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Full Stack Developer</div>
+            <div class="exp-date">Jun 2022 – Aug 2025</div>
+          </div>
+          <div class="exp-company">DBS Tech — DBS Bank Technology Subsidiary · Hyderabad, India</div>
+          <ul class="exp-bullets">
+            <li>Architected Java Spring Boot microservices for cross-border Remittance Payments (HK &amp; India) serving 10,000+ users</li>
+            <li>Built React and Next.js front-end interfaces for internal banking web applications</li>
+            <li>Optimized REST APIs achieving a 30% increase in transaction throughput</li>
+            <li>Managed Red Hat OpenShift CI/CD pipelines, reducing deployment downtime by 20%</li>
+            <li>Implemented JWT authentication and IAM token validation securing 100% of cross-border data</li>
+            <li>Developed Apex classes, triggers, SOQL queries, and LWC components in enterprise Salesforce</li>
+            <li>Built Power BI and Tableau analytics dashboards for leadership reporting</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot d2">2</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Graduate Program Associate</div>
+            <div class="exp-date">Sep 2025 – Present</div>
+          </div>
+          <div class="exp-company">UNCC Disability Office · Charlotte, NC (Part-time)</div>
+          <ul class="exp-bullets">
+            <li>Managed Excel tracking system for 200+ student service requests, reducing turnaround by 15%</li>
+            <li>Produced accessible Braille and tactile graphics for STEM curricula</li>
+            <li>Coordinated programs for 100+ students per semester, maintaining 100% FERPA compliance</li>
+            <li>Modernized the official department training manual</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot d3">3</div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-role">Pega Developer Intern</div>
+            <div class="exp-date">Jan 2022 – Jul 2022</div>
+          </div>
+          <div class="exp-company">Cognizant · Hyderabad, India</div>
+          <ul class="exp-bullets">
+            <li>Automated business-rules workflows reducing manual processing by 40%</li>
+            <li>Enhanced unit testing reliability across agile sprint cycles</li>
+            <li>Collaborated with senior engineers in agile sprints and stand-ups</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <div class="section-title">My <em>Tech Stack</em></div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">💻</span><span class="skill-cat-name">Languages</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-purple">Java</span><span class="skill-tag tag-purple">Python</span><span class="skill-tag tag-purple">JavaScript</span><span class="skill-tag tag-purple">C#</span><span class="skill-tag tag-purple">Go</span><span class="skill-tag tag-purple">SQL</span><span class="skill-tag tag-purple">R</span><span class="skill-tag tag-purple">Groovy</span><span class="skill-tag tag-purple">Swift</span><span class="skill-tag tag-purple">C</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">🌐</span><span class="skill-cat-name">Frontend</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-pink">React</span><span class="skill-tag tag-pink">Next.js</span><span class="skill-tag tag-pink">Angular</span><span class="skill-tag tag-pink">Node.js</span><span class="skill-tag tag-pink">HTML5</span><span class="skill-tag tag-pink">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">⚙️</span><span class="skill-cat-name">Backend & APIs</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-teal">Spring Boot</span><span class="skill-tag tag-teal">.NET</span><span class="skill-tag tag-teal">Microservices</span><span class="skill-tag tag-teal">REST APIs</span><span class="skill-tag tag-teal">SOAP</span><span class="skill-tag tag-teal">Kafka</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">☁️</span><span class="skill-cat-name">Cloud & DevOps</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-yellow">AWS</span><span class="skill-tag tag-yellow">Kubernetes</span><span class="skill-tag tag-yellow">Docker</span><span class="skill-tag tag-yellow">OpenShift</span><span class="skill-tag tag-yellow">Jenkins</span><span class="skill-tag tag-yellow">GitLab CI</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">🤖</span><span class="skill-cat-name">Data Science & ML</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-purple">TensorFlow</span><span class="skill-tag tag-purple">PyTorch</span><span class="skill-tag tag-purple">Scikit-Learn</span><span class="skill-tag tag-purple">Pandas</span><span class="skill-tag tag-purple">NumPy</span><span class="skill-tag tag-purple">SciPy</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">☁️</span><span class="skill-cat-name">Salesforce</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-orange">Apex</span><span class="skill-tag tag-orange">SOQL</span><span class="skill-tag tag-orange">LWC</span><span class="skill-tag tag-orange">Visualforce</span><span class="skill-tag tag-orange">Flows</span><span class="skill-tag tag-orange">CRUD/FLS</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">📊</span><span class="skill-cat-name">Analytics & Visualization</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-teal">Power BI</span><span class="skill-tag tag-teal">Tableau</span><span class="skill-tag tag-teal">Kibana</span><span class="skill-tag tag-teal">Grafana</span><span class="skill-tag tag-teal">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-header"><span class="skill-cat-icon">🔒</span><span class="skill-cat-name">Security</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-pink">OWASP Top 10</span><span class="skill-tag tag-pink">JWT Auth</span><span class="skill-tag tag-pink">IAM</span><span class="skill-tag tag-pink">ABE Encryption</span><span class="skill-tag tag-pink">Secure API Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <div class="section-title">Things I've <em>Built</em></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-icon">💸</div>
+        <div class="project-title">Remittance Payments System — HK &amp; India</div>
+        <div class="project-desc">Microservices-based cross-border payment system serving 10,000+ users with 30% improvement in transaction reliability and full JWT/IAM security.</div>
+        <div class="project-tech"><span class="tech-pill">Java</span><span class="tech-pill">Spring Boot</span><span class="tech-pill">Kafka</span><span class="tech-pill">REST</span><span class="tech-pill">JWT</span><span class="tech-pill">AWS</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-icon">💳</div>
+        <div class="project-title">Indonesia Debit Card Services</div>
+        <div class="project-desc">Platform optimization reducing load by 25% via query tuning and achieving 99.9% system stability through rigorous load testing.</div>
+        <div class="project-tech"><span class="tech-pill">Java</span><span class="tech-pill">Spring Boot</span><span class="tech-pill">MariaDB</span><span class="tech-pill">JMeter</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-icon">🔐</div>
+        <div class="project-title">Secure Cloud Access Control</div>
+        <div class="project-desc">ABE encryption prototype reducing data exposure risk by 50% — co-authored as a peer-reviewed publication on cloud security.</div>
+        <div class="project-tech"><span class="tech-pill">Python</span><span class="tech-pill">Java</span><span class="tech-pill">C#</span><span class="tech-pill">ABE Encryption</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-icon">🚀</div>
+        <div class="project-title">CI/CD Pipeline Automation</div>
+        <div class="project-desc">End-to-end pipeline automation achieving 99%+ uptime and 20% reduction in deployment downtime with real-time monitoring.</div>
+        <div class="project-tech"><span class="tech-pill">Jenkins</span><span class="tech-pill">GitLab CI</span><span class="tech-pill">Kubernetes</span><span class="tech-pill">Kafka</span><span class="tech-pill">Kibana</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-icon">📈</div>
+        <div class="project-title">Banking Analytics Dashboard</div>
+        <div class="project-desc">Real-time KPI dashboards for leadership with statistical performance trend analysis across banking operations.</div>
+        <div class="project-tech"><span class="tech-pill">Python</span><span class="tech-pill">Power BI</span><span class="tech-pill">Tableau</span><span class="tech-pill">SQL</span><span class="tech-pill">R</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-icon">🤖</div>
+        <div class="project-title">AI Transaction Anomaly Detection</div>
+        <div class="project-desc">ML pipeline for detecting anomalous banking transaction patterns via feature engineering and model evaluation.</div>
+        <div class="project-tech"><span class="tech-pill">Python</span><span class="tech-pill">Scikit-Learn</span><span class="tech-pill">Pandas</span><span class="tech-pill">NumPy</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">07</div>
+        <div class="project-icon">⚡</div>
+        <div class="project-title">Salesforce Code Refactoring</div>
+        <div class="project-desc">Eliminated technical debt, resolved governor limit issues, and modernized legacy Process Builder to Salesforce Flow.</div>
+        <div class="project-tech"><span class="tech-pill">Apex</span><span class="tech-pill">SOQL</span><span class="tech-pill">LWC</span><span class="tech-pill">Salesforce Flow</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH & CERTS -->
+<section id="research">
+  <div class="container">
+    <div class="section-label">Research & Certifications</div>
+    <div class="section-title">Credentials &amp; <em>Publications</em></div>
+    <div class="research-grid">
+
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;">Certifications</h3>
+        <div class="cert-list">
+          <div class="cert-item">
+            <span class="cert-icon">🛡️</span>
+            <div>
+              <div class="cert-name">OWASP Top 10 Security (Java)</div>
+              <div class="cert-issuer">SecureFlag</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">🐍</span>
+            <div>
+              <div class="cert-name">MTA Python</div>
+              <div class="cert-issuer">Microsoft</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <span class="cert-icon">☕</span>
+            <div>
+              <div class="cert-name">MTA Java</div>
+              <div class="cert-issuer">Microsoft</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;">Publications</h3>
+        <div class="pub-card">
+          <span class="pub-tag">Peer-Reviewed · 2022</span>
+          <div class="pub-title">Attribute-Based Encryption for Secure and Verifiable Big Data Storage in Cloud Environments</div>
+          <div class="pub-meta">Yatelli, P.P. et al. (2022) &nbsp;·&nbsp; Cloud Security &amp; Cryptography</div>
+          <div class="pub-highlight">
+            <span class="pub-hl">ABE Encryption</span>
+            <span class="pub-hl">Latency Benchmarking</span>
+            <span class="pub-hl">Scalability Analysis</span>
+            <span class="pub-hl">50% Risk Reduction</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <div class="open-to">✦ Open to OPT / CPT · Full-time &amp; Internships</div>
+      <div class="contact-title">Let's <em style="font-style:normal;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Connect</em></div>
+      <div class="contact-sub">Charlotte, NC · F-1 Student Visa · Available Dec 2026</div>
+      <div class="contact-links">
+        <a href="mailto:pranayyatelli@gmail.com" class="contact-link">✉️ pranayyatelli@gmail.com</a>
+        <a href="tel:+17049046889" class="contact-link">📞 +1 704-904-6889</a>
+        <a href="https://linkedin.com/in/pranay-paul-yatelli" target="_blank" class="contact-link">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Pranay Paul Yatelli &nbsp;·&nbsp; Charlotte, NC &nbsp;·&nbsp; Built with purpose.
+</footer>
+
+</body>
+</html>
